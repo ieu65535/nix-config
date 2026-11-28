@@ -30,7 +30,7 @@ in
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       enable-hot-corners = false;
-      scaling-factor = 1.25;
+      text-scaling-factor = 1.25;
     };
     "org/gnome/shell" = {
       enabled-extensions = [

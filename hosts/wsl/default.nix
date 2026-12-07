@@ -12,6 +12,7 @@
 
   wsl.enable = true;
   wsl.defaultUser = "ieu";
+  wsl.ssh-agent.enable = true;
 
   nix.settings = {
     substituters = [

@@ -117,6 +117,13 @@
           ./hosts/wsl
         ];
       };
+      n150 = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/n150
+          home-manager.nixosModules.home-manager
+        ];
+      };
     };
   };
 }

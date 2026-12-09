@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   services.displayManager.gdm.enable = true;
@@ -15,4 +15,19 @@
     gnomeExtensions.kimpanel
   ];
 
+  programs.dconf.profiles.user.databases = [{
+    settings = {
+      "org/gnome/settings-daemon/plugins/power" = {
+        sleep-inactive-ac-type = "nothing";
+        power-button-action = "interactive";
+      };
+    };
+  }];
+
+  programs.dconf.profiles.gdm.databases = [{
+    settings."org/gnome/settings-daemon/plugins/power" = {
+      sleep-inactive-ac-type = "nothing";
+      power-button-action = "interactive";
+    };
+  }];
 }

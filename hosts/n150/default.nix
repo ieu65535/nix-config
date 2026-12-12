@@ -5,6 +5,7 @@
     ../../modules/gnome.nix
     ../../modules/gc.nix
     ../../modules/i18n.nix
+    ../../modules/tailscale.nix
   ];
 
   boot.loader.systemd-boot.configurationLimit = 10;
@@ -15,7 +16,7 @@
 
   networking.hostName = "n150";
 
-  services.tailscale.enable = true;
+  services.tailscale.useRoutingFeatures = "server";
 
   home-manager = {
     extraSpecialArgs = { inherit inputs; };

@@ -12,6 +12,7 @@
     ../../modules/display-manager.nix
     ../../modules/gc.nix
     ../../modules/gnome.nix
+    ../../modules/tailscale.nix
     # ../../modules/xilinx.nix
   ];
 
@@ -27,6 +28,8 @@
   #   enable = true;
   #   greeter = "dms-greeter";
   # };
+
+  services.tailscale.useRoutingFeatures = "client";
 
   services = {
     gvfs.enable = true; # Mount, trash, and other functionalities
